@@ -1,18 +1,15 @@
-import express from "express";
-import connectDB from "./config/database.js";
-import adminRoute from "./routers/admin.route.js"; 
-const userController = {
-    homePages : (req,res)=>{
-        return res.render("index");
-    },
-    listUsers : async (req, res) => {
-        const users = await require('../models/user.model').findAll();
-        res.render('pages/viewtable', { users });
-    },
-    createUser : async (req, res) => {
-        // validate req.body, save user, redirect…
-        res.redirect('/admin/users');
-    }
-}
+import Employee from "../models/employeeModel.js";
+import connectDB from "../config/databse.js";
 
-export default userController;
+const adminController = {
+    homePage: async (res) => {
+        const data = await Employee.find({});
+        return res.render('index', { data });
+    },
+    addEmployeePage: (res) => {
+        return res.render('./pages/add-Employee');
+    },
+
+};
+
+export default adminController;

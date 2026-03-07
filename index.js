@@ -1,30 +1,26 @@
 import express from "express";
-import connectDB from "./config/database.js"; 
-import dotenv from "dotenv";
-import router from "./routers/index.js";
+import {envConfig} from "./config/dotenv.js";
 import bodyParser from "body-parser";
+import routes from './routers/index.js'
 
-dotenv.config();
-connectDB();
+
 const app = express();
-const port = process.env.PORT || 3000;
+const PORT = envConfig.PORT || 3000;
 
 
-app.set("view engine" , "ejs");
-app.use(express.static("public"));  
-app.use(bodyParser.urlencoded({ extended: true })); 
+app.set('view engine', 'ejs');
+app.use(bodyParser.urlencoded({ extended: true }));
 
 
+app.use('/', routes);
 
-app.listen(port , (error)=>{
-    if(error){
-        console.log(error);
+
+app.listen(PORT, (err) => {
+    if (err) {
+        console.log("Error starting server:", err);
     }
     else{
-        console.log(`server Started at http://localhost:${port}`);
+        console.log(` Server started on http://localhost:${PORT}`);
     }
+    
 });
-
-
-
-app.use(router);

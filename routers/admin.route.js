@@ -1,12 +1,10 @@
-import { Router } from 'express';
-const router  = Router();
-import { listUsers, createUser } from '../controllers/admin.controller';
+import { Router } from "express";
+import adminController from "../controllers/admin.controller.js";
+import employeeController from "../controllers/employee.controller.js";   
 
+const adminRouter = Router();
 
-router.get('/', admincontroller.homePages);
+adminRouter.get('/', adminController.homePage);
+adminRouter.get('/add-employee', adminController.addEmployeePage);
 
-// POST /admin/users
-router.post('/users', createUser);
-
-export default router;
-
+export default adminRouter;
