@@ -10,6 +10,7 @@ const PORT = envConfig.PORT || 3000;
 
 app.set('view engine', 'ejs');
 app.use(bodyParser.urlencoded({ extended: true }));
+app.set(express.static('public'));
 
 
 app.use('/', routes);
